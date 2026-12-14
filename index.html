@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Another Knight Adventure</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/menu.css">
+  <link rel="stylesheet" href="css/pausa.css">
+</head>
+<body>
+
+  <div id="aviso" class="aviso" role="alert" hidden></div>
+
+  <!-- MENÚ PRINCIPAL -->
+  <main id="menu" class="menu">
+    <div class="menu__bg" aria-hidden="true">
+      <div class="layer layer--1"></div>
+      <div class="layer layer--2"></div>
+      <div class="layer layer--3"></div>
+    </div>
+
+    <header class="menu__head">
+      <h1 class="title">ANOTHER KNIGHT ADVENTURE</h1>
+      <p class="subtitle">Condemned to eternal battle...</p>
+    </header>
+
+    <nav class="menu__nav" aria-label="Menú principal">
+      <!-- data-mode se lo pasa main.js a la escena de Phaser -->
+      <button class="menu__btn nav-item" type="button" data-mode="play">Jugar</button>
+      <button class="menu__btn nav-item" type="button" data-mode="tutorial">Tutorial</button>
+    </nav>
+
+    <p class="menu__hint">↑ ↓ para elegir, Enter para confirmar</p>
+  </main>
+
+  <!-- JUEGO: ventana 16:9 (el canvas de Phaser se monta en #game-frame) -->
+  <div id="game-container" hidden>
+    <div id="game-frame"></div>
+
+    <!-- MENÚ DE PAUSA (Esc) -->
+    <div id="pause" class="overlay" hidden>
+      <section id="pause-main" class="overlay__panel" aria-label="Pausa">
+        <h2 class="overlay__title">Pausa</h2>
+        <button class="menu__btn nav-item" id="btn-resume" type="button">Continuar</button>
+        <button class="menu__btn nav-item" id="btn-settings" type="button">Tamaño de la ventana</button>
+        <button class="menu__btn nav-item" id="btn-quit" type="button">Volver al menú</button>
+      </section>
+
+      <section id="pause-settings" class="overlay__panel" aria-label="Tamaño de la ventana" hidden>
+        <h2 class="overlay__title">Tamaño de la ventana</h2>
+        <p class="overlay__note">Actual: <span id="size-label"></span></p>
+        <button class="menu__btn nav-item" type="button" data-size="960">Pequeña · 960 × 540</button>
+        <button class="menu__btn nav-item" type="button" data-size="1280">Mediana · 1280 × 720</button>
+        <button class="menu__btn nav-item" type="button" data-size="1600">Grande · 1600 × 900</button>
+        <button class="menu__btn nav-item" type="button" data-size="fit">Ajustar a la pantalla</button>
+        <label class="overlay__slider">Personalizado
+          <input id="size-slider" class="nav-item" type="range" min="480" max="1920" step="16">
+        </label>
+        <button class="menu__btn nav-item" id="btn-fullscreen" type="button">Pantalla completa</button>
+        <button class="menu__btn nav-item" id="btn-back" type="button">Volver</button>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    // Guarda los errores de carga de los scripts para mostrarlos en pantalla si Jugar falla
+    window.__errores = [];
+    window.addEventListener('error', function (e) {
+      var archivo = (e.filename || '').split('/').slice(-2).join('/');
+      window.__errores.push((archivo ? archivo + ': ' : '') + e.message);
+    });
+  </script>
+  <script src="js/lib/phaser.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/Effects.js"></script>
+  <script src="js/entities/Player.js"></script>
+  <script src="js/enemies/Enemy.js"></script>
+  <script src="js/enemies/DB1.js"></script>
+  <script src="js/enemies/DB2.js"></script>
+  <script src="js/enemies/DB3.js"></script>
+  <script src="js/enemies/DM1.js"></script>
+  <script src="js/enemies/DM2.js"></script>
+  <script src="js/enemies/DM3.js"></script>
+  <script src="js/enemies/DA1.js"></script>
+  <script src="js/enemies/DA2.js"></script>
+  <script src="js/enemies/DA3.js"></script>
+  <script src="js/enemies/EnemyManager.js"></script>
+  <script src="js/RoundManager.js"></script>
+  <script src="js/scenes/GameScene.js"></script>
+  <script src="js/scenes/TutorialScene.js"></script>
+  <script src="js/ui/nav.js"></script>
+  <script src="js/ui/menu.js"></script>
+  <script src="js/ui/pausa.js"></script>
+  <script src="js/ui/ventana.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
