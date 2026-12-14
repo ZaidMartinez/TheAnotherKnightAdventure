@@ -1,0 +1,62 @@
+/* Ventana del juego (16:9) y menú de pausa */
+#game-container {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  display: grid;
+  place-items: center;
+}
+
+#game-container[hidden] { display: none; }
+
+#game-frame { position: relative; background: #000; }
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(6, 9, 18, 0.78);
+  backdrop-filter: blur(3px);
+}
+
+.overlay[hidden],
+.overlay__panel[hidden] { display: none; }
+
+.overlay__panel {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+  min-width: min(26rem, 90vw);
+}
+
+.overlay__title {
+  margin: 0 0 0.8rem;
+  font-weight: 300;
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+}
+
+.overlay__note {
+  margin: 0 0 0.8rem;
+  font-style: italic;
+  font-size: 1.2rem;
+  color: var(--mist);
+}
+
+.overlay__slider {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 0.6rem 0 0.6rem 2.2rem;
+  font-size: 1.2rem;
+  color: var(--mist);
+}
+
+.overlay__slider input { width: min(20rem, 70vw); accent-color: var(--glow); }
+.overlay__slider input.is-active { filter: drop-shadow(0 0 8px rgba(127, 163, 184, 0.7)); }
+
+/* Evita que Shift o Ctrl seleccionen texto mientras se juega */
+#game-container { user-select: none; }

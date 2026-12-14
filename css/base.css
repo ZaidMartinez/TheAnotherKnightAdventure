@@ -1,0 +1,96 @@
+/* Variables, reglas generales y botones compartidos (menú principal y pausa) */
+:root {
+  --abyss: #0a0e1a;      /* fondo más profundo */
+  --deep: #141c30;       /* fondo medio */
+  --glow: #7fa3b8;       /* acento luminoso */
+  --bone: #eceee4;       /* texto activo */
+  --mist: #8d9ab0;       /* texto en reposo */
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: var(--abyss);
+  color: var(--bone);
+  font-family: "Cormorant Garamond", "Cormorant", Georgia, serif;
+  overflow: hidden;
+}
+
+/* Botones de texto */
+.menu__btn {
+  position: relative;
+  padding: 0.35rem 0 0.35rem 2.2rem;
+  background: none;
+  border: 0;
+  font: inherit;
+  font-size: clamp(1.7rem, 3.6vw, 2.3rem);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--mist);
+  cursor: pointer;
+  text-align: left;
+  transition: color 0.15s, text-shadow 0.15s;
+}
+
+/* Rombo que marca la opción activa */
+.menu__btn::before {
+  content: "";
+  position: absolute;
+  left: 0.5rem;
+  top: 50%;
+  width: 0.55rem;
+  height: 0.55rem;
+  background: var(--bone);
+  transform: translateY(-50%) rotate(45deg) scale(0);
+  transition: transform 0.15s;
+}
+
+/* Solo UN elemento está activo a la vez (lo gestiona ui/nav.js con la clase is-active) */
+.menu__btn:focus-visible { outline: none; }
+
+.menu__btn:hover,
+.menu__btn.is-active {
+  color: var(--bone);
+  text-shadow: 0 0 18px rgba(127, 163, 184, 0.55);
+}
+
+.menu__btn:hover::before,
+.menu__btn.is-active::before {
+  transform: translateY(-50%) rotate(45deg) scale(1);
+}
+
+/* Punto que marca la opción elegida (por ejemplo, el tamaño de ventana actual) */
+.menu__btn.is-selected::after {
+  content: "";
+  display: inline-block;
+  width: 0.4rem;
+  height: 0.4rem;
+  margin-left: 0.8rem;
+  border-radius: 50%;
+  background: var(--glow);
+  vertical-align: middle;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu__btn, .menu__btn::before { transition: none; }
+}
+
+/* Aviso de error (por ejemplo, si se abre sin servidor local) */
+.aviso {
+  position: fixed;
+  top: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+  max-width: min(42rem, 92vw);
+  padding: 0.9rem 1.2rem;
+  background: rgba(6, 9, 18, 0.94);
+  border-left: 3px solid var(--glow);
+  color: var(--bone);
+  font-size: 1.15rem;
+  line-height: 1.35;
+}
+
+.aviso[hidden] { display: none; }

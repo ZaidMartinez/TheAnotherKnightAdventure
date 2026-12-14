@@ -1,0 +1,99 @@
+/* Menú principal */
+.menu {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(1.5rem, 5vh, 3rem);
+  padding: 0 clamp(1.5rem, 9vw, 8rem);
+}
+
+.menu[hidden] { display: none; }
+
+/* Contenedor del fondo. Pon aquí tus capas (.layer) y sprites (.sprite) en index.html */
+.menu__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(180deg, var(--deep) 0%, var(--abyss) 100%);
+}
+
+.menu__head,
+.menu__nav,
+.menu__hint { position: relative; z-index: 1; }
+
+.title {
+  margin: 0;
+  font-weight: 300;
+  font-size: clamp(3rem, 8.5vw, 6.2rem);
+  line-height: 1;
+  letter-spacing: 0.02em;
+  font-style: italic;
+  font-weight: bold;
+  text-shadow: 5px 5px 8px rgba(0, 0, 0, 0.5);
+  animation: rise 1.4s ease-out both;
+}
+
+.subtitle {
+  margin: 0.6rem 0 0;
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.2rem, 2.3vw, 1.55rem);
+  color: var(--mist);
+  max-width: 34ch;
+  animation: rise 1.4s 0.25s ease-out both;
+}
+
+.menu__nav {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+}
+
+.menu__hint {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--mist);
+  opacity: 0.7;
+}
+
+/* Fondo: capas de imagen (estáticas, sin deformar) */
+.layer {
+  position: absolute;
+  inset: 0;
+  background-size: cover;             /* mantiene la proporción y cubre la pantalla */
+  background-position: center bottom; /* ancla abajo */
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+}
+/* Tus capas. Van DESPUÉS de .layer: si van antes, .layer pisa su tamaño y posición */
+.layer--1 { background-image: url("../assets/Final/Background_0.png"); }
+.layer--2 { background-image: url("../assets/Final/Background_1.png"); }
+.layer--3 { background-image: url("../assets/Final/sword.png");
+    background-position: right 50%;
+    background-size: auto 70%; }
+
+/* Fondo: sprites sueltos (muestran el primer cuadro) */
+.sprite {
+  position: absolute;
+  width: var(--frame-w);
+  height: var(--frame-h);
+  background: var(--img) 0 0 / calc(var(--frame-w) * var(--frames)) 100% no-repeat;
+  image-rendering: pixelated;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes frames {
+  to { background-position-x: calc(var(--frame-w) * var(--frames) * -1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .title, .subtitle { animation: none; }
+}
